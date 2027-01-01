@@ -1,25 +1,28 @@
 import Link from 'next/link';
-import { Hero } from '@/components/landing/Hero';
-import { HowItWorks } from '@/components/landing/HowItWorks';
-import { Pricing } from '@/components/landing/Pricing';
-
-export default function LandingPage() {
-  return (
-    <main className="bg-background">
-      <Hero />
-      <HowItWorks />
-      <Pricing />
-      <footer className="border-t border-white/5 px-6 py-10">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
-          <span className="font-mono text-xs">&copy; {new Date().getFullYear()} Valor • Base • Gemini • viem</span>
-          <nav className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="/refund" className="hover:text-white transition-colors">Refund</Link>
-            <Link href="/faq" className="hover:text-white transition-colors">FAQ</Link>
-          </nav>
-        </div>
-      </footer>
-    </main>
-  );
+import { ArrowRight, ArrowUpRight, Check, FileCheck2, Fingerprint, Layers3, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
+const jsonLd={"@context":"https://schema.org","@type":"SoftwareApplication",name:"Valor",applicationCategory:"BusinessApplication",operatingSystem:"Web browser",description:"Human-reviewed community contribution reward proposals with deterministic budget and duplicate checks, review audit and manifest replay. Review only; no payments.",url:"https://valor-tgbot.vercel.app/",softwareVersion:"3.0.0",author:{"@type":"Person",name:"Khalid Murtala",url:"https://www.theweb3wizard.xyz"},offers:{"@type":"Offer",price:"0",priceCurrency:"USD"},sameAs:"https://github.com/theweb3wizard/Valor"};
+export default function Home(){
+ return <main>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
+ <section className="hero wrap">
+  <div className="hero-copy"><span className="eyebrow"><span className="status-dot"/> AMBASSADOR & COMMUNITY REWARD CLOSEOUT</span><h1>Close reward cycles<br/><em>with evidence.</em></h1><p>Run an ambassador or contributor rewards program? Bring the evidence you already collect, review what qualifies, freeze the approved list and compare it to your existing payout report. Catch wrong allocations before calling the cycle closed.</p><div className="actions"><Link className="primary" href="/lab">Open the review desk <ArrowRight size={19}/></Link><Link className="secondary" href="/method">Explore the method <ArrowUpRight size={16}/></Link></div><div className="hero-notes"><span><Check size={14}/> No account or wallet</span><span><Check size={14}/> Runs in your browser</span><span><Check size={14}/> No funds move</span></div></div>
+  <div className="hero-console" aria-label="Illustrative sample review">
+   <div className="console-top"><div className="console-id"><span className="status-dot"/><span>REVIEW DESK <small> / 01</small></span></div><span className="chip">EXAMPLE DATA</span></div>
+   <div className="console-body"><div className="console-title"><div><span className="small-label">CAMPAIGN / JAN 01</span><h2>Builder rewards</h2></div><span className="console-ring"><Fingerprint size={24}/></span></div>
+    <div className="budget"><span>Campaign allocation</span><strong>$22.50 <small>/ $50.00</small></strong><div className="bar"><i style={{width:'45%'}}/></div><span className="small-label">45% PROPOSED · $27.50 AVAILABLE</span></div>
+    <div className="preview-row"><span className="initial">N</span><div><b>Support answer</b><small>@nova · source 101</small></div><span className="badge good">9/10</span><span className="preview-amount">$15.00</span></div>
+    <div className="preview-row"><span className="initial">E</span><div><b>Repeated evidence</b><small>@echo · duplicate</small></div><span className="badge bad">BLOCK</span><span className="preview-amount">—</span></div>
+    <div className="preview-row"><span className="initial">S</span><div><b>Research note</b><small>@sable · source 105</small></div><span className="badge warn">REVIEW</span><span className="preview-amount">$7.50</span></div>
+   </div><div className="console-footer"><ShieldCheck size={15}/> Approval creates a proposal, never a transfer.</div>
+  </div>
+ </section>
+ <div className="proof-strip"><div className="wrap proof-grid"><div><Fingerprint size={24}/><span><strong>Evidence IDs</strong><small>Prevent duplicate proposals</small></span></div><div><ShieldCheck size={24}/><span><strong>Policy before approval</strong><small>Budget and member caps</small></span></div><div><FileCheck2 size={24}/><span><strong>Reconciled reward lists</strong><small>Reasons, replay and exceptions</small></span></div></div></div>
+ <section className="wrap section"><div className="section-head"><span className="eyebrow">01 / The problem</span><h2>Your spreadsheet says paid. Does every line agree?</h2><p>Community and ambassador leads already work with reports, spreadsheets and task platforms. Valor sits between that evidence and finance: decide what deserves a reward, enforce your budget, then check whether every reported payout matches the decision.</p></div><div className="steps">
+  <article className="card step"><div className="step-icon"><Layers3 size={24}/><span>01</span></div><h3>Bring your evidence</h3><p>Import sanitized CSV or JSON with source IDs, contributor aliases and clear rubric ratings. Or use the fictional example batch.</p></article>
+  <article className="card step"><div className="step-icon"><Sparkles size={24}/><span>02</span></div><h3>Review with a rulebook</h3><p>See the rating, proposed amount and policy checks. Decide row by row, with a written reason. A duplicate or overspend cannot be approved.</p></article>
+  <article className="card step"><div className="step-icon"><Workflow size={24}/><span>03</span></div><h3>Export for handoff</h3><p>Freeze the review and export a JSON decision manifest. Compare an existing payout report line by line to surface missing, duplicate or mismatched records.</p></article>
+ </div></section>
+ <section className="wrap boundary"><div className="card boundary-inner"><div><span className="eyebrow">02 / Trust boundary</span><h2>Human review.<br/>Separate settlement.</h2><p>Valor started as an autonomous Telegram tipping hackathon experiment. This release replaces those live mutation endpoints with a browser-local review desk. It does not collect bot tokens, wallet keys or deposits; it never initiates a transaction.</p><Link className="quiet-link" href="/method">See what is verified and what is not <ArrowUpRight size={16}/></Link></div><div className="boundary-list"><span><Check/> Deterministic rules and integer cents</span><span><Check/> One reasoned decision per row</span><span><Check/> Budget and contributor caps</span><span><Check/> Export and replay locally</span><span className="muted"><ShieldCheck/> External execution deliberately excluded</span></div></div></section>
+ <section className="wrap closing"><span className="eyebrow">03 / Try the workflow</span><h2>Review. Close. Reconcile.<br/>Keep the evidence.</h2><Link className="primary" href="/lab">Start a review <ArrowRight size={19}/></Link><p>Fictional sample ready in seconds. No credentials required.</p></section>
+ </main>;
 }
