@@ -33,7 +33,7 @@ This is a report comparison, not independent proof that any money left a wallet 
 3. Review each record's evidence, source ID, contributor alias and operator-supplied rubric.
 4. Approve or reject with a reason. A duplicate, potential already-compensated overlap, below-threshold score or cap/budget failure cannot be approved.
 5. Close the cycle after every row has a decision. The review freezes. Export the manifest and replay it for internal consistency.
-6. Import an existing payout report. Compare cycle ID, cycle ID, source, contributor alias, currency, amount, status and unique report reference; export matches and exceptions.
+6. Import an existing payout report. Compare cycle ID, source, contributor alias, currency, amount, status and unique report reference; export matches and exceptions.
 
 The public app does not move money. Approved amounts are proposals and are never represented as confirmed transfers.
 
