@@ -1,0 +1,10 @@
+# Valor
+> Community and ambassador reward closeout and reconciliation, built by Khalid Murtala (The Web3 Wizard). No funds move through the current release.
+
+- Product: https://valor-tgbot.vercel.app/
+- Interactive review desk: https://valor-tgbot.vercel.app/lab
+- Rubric, policy, replay, security boundaries: https://valor-tgbot.vercel.app/method
+- Source and tests: https://github.com/theweb3wizard/Valor
+- Author: https://www.theweb3wizard.xyz
+
+The public desk imports bounded sanitized CSV/JSON contribution batches, applies operator-supplied rubric ratings and deterministic budget/duplicate/contributor rules, records one explicit reviewer decision per row, freezes and exports a proposed-reward manifest, replays it for internal consistency and compares an existing payout report for exceptions. Each review requires a cycle ID. Synthetic sample records are isolated from custom review evidence. No sign-in, wallet, token, AI API, Telegram integration or transfer is necessary. Synthetic sample data is not evidence of adoption or actual payment. The historical autonomous Telegram stablecoin tipping experiment is preserved in Git history; its live mutation, claim and wallet routes are closed.
